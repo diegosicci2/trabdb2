@@ -12,7 +12,7 @@ Falta de rastreabilidade sobre quais serviços mecânicos foram executados em ca
 Duplicidade de cadastros e inconsistência nos contatos de emergência dos motoristas.
 
 O objetivo deste projeto é desenvolver um Sistema de Gestão de Frota e Manutenção Veicular centralizado em banco de dados relacional, garantindo integridade referencial, controle histórico das operações e geração de relatórios gerenciais precisos.
-======================================================================================================================================================================
+=-=================================================================================================================================================================-=
 1.2. Entidades, Atributos e Classificação
 O sistema é composto por 6 entidades principais:
 
