@@ -12,7 +12,7 @@ Falta de rastreabilidade sobre quais serviços mecânicos foram executados em ca
 Duplicidade de cadastros e inconsistência nos contatos de emergência dos motoristas.
 
 O objetivo deste projeto é desenvolver um Sistema de Gestão de Frota e Manutenção Veicular centralizado em banco de dados relacional, garantindo integridade referencial, controle histórico das operações e geração de relatórios gerenciais precisos.
-
+======================================================================================================================================================================
 1.2. Entidades, Atributos e Classificação
 O sistema é composto por 6 entidades principais:
 
@@ -99,7 +99,7 @@ nome_servico — Simples (ex: Troca de Óleo, Alinhamento, Revisão de Freios)
 descricao — Simples
 
 valor_referencia — Simples
-
+======================================================================================================================================================================
 1.3. Relacionamentos e Cardinalidades
 MOTORISTA — possui — CNH (1:1 — Um para Um): Cada motorista possui exatamente uma CNH ativa cadastrada no sistema, e cada CNH pertence exclusivamente a um único motorista.
 
@@ -111,10 +111,7 @@ VEICULO — passa_por — ORDEM_SERVICO (1:N — Um para Muitos): Um veículo po
 
 ORDEM_SERVICO — contem — SERVICO_MANUTENCAO (N:N — Muitos para Muitos): Uma ordem de serviço pode contemplar vários tipos de serviços mecânicos simultaneamente, e um mesmo serviço do catálogo pode ser executado em inúmeras ordens de serviço distintas (contendo atributos de relacionamento como quantidade e valor_cobrado).
 
-2. Modelagem Conceitual (DER)
-Para a entrega no GitHub, você precisa de uma imagem do DER (.png ou .jpg). Como os professores de Banco de Dados costumam exigir a notação clássica de Peter Chen (retângulos para entidades, losangos para relacionamentos e elipses para atributos — com elipse tracejada para derivado, dupla para multivalorado e ramificada para composto), o melhor caminho é desenhar rapidamente no brModelo ou draw.io (diagrams.net) usando o mapa exato abaixo:
-
-Guia de Montagem Visual no brModelo / draw.io
+======================================================================================================================================================================
 Entidades (Retângulos): MOTORISTA, CNH, VEICULO, VIAGEM, ORDEM_SERVICO, SERVICO_MANUTENCAO.
 
 Atributos Especiais na Entidade MOTORISTA:
