@@ -142,3 +142,65 @@ VEICULO (1,1) — <efetua> — (0,N) VIAGEM
 VEICULO (1,1) — <passa_por> — (0,N) ORDEM_SERVICO
 
 ORDEM_SERVICO (1,N) — <contem> — (0,N) SERVICO_MANUTENCAO (ligue os atributos quantidade e valor_cobrado diretamente no losango <contem>).
+
+
+erDiagram
+    MOTORISTA ||--|| CNH : possui
+    MOTORISTA ||--o{ VIAGEM : realiza
+    VEICULO ||--o{ VIAGEM : efetua
+    VEICULO ||--o{ ORDEM_SERVICO : passa_por
+    ORDEM_SERVICO }o--o{ SERVICO_MANUTENCAO : contem
+
+    MOTORISTA {
+        int id_motorista PK
+        string cpf
+        string nome
+        date data_nascimento
+        int idade "Derivado"
+        string endereco "Composto"
+        string telefone "Multivalorado"
+    }
+
+    CNH {
+        int id_cnh PK
+        string numero_registro
+        string categoria
+        date data_emissao
+        date data_validade
+    }
+
+    VEICULO {
+        int id_veiculo PK
+        string placa
+        string marca
+        string modelo
+        int ano_fabricacao
+        int km_atual
+        string status
+    }
+
+    VIAGEM {
+        int id_viagem PK
+        string origem
+        string destino
+        timestamp data_saida
+        timestamp data_chegada
+        int km_inicial
+        int km_final
+        int distancia_percorrida "Derivado"
+    }
+
+    ORDEM_SERVICO {
+        int id_os PK
+        date data_abertura
+        date data_fechamento
+        string tipo_manutencao
+        string observacoes
+    }
+
+    SERVICO_MANUTENCAO {
+        int id_servico PK
+        string nome_servico
+        string descricao
+        decimal valor_referencia
+    }
