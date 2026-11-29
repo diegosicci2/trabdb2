@@ -12,7 +12,9 @@ Falta de rastreabilidade sobre quais serviços mecânicos foram executados em ca
 Duplicidade de cadastros e inconsistência nos contatos de emergência dos motoristas.
 
 O objetivo deste projeto é desenvolver um Sistema de Gestão de Frota e Manutenção Veicular centralizado em banco de dados relacional, garantindo integridade referencial, controle histórico das operações e geração de relatórios gerenciais precisos.
-=-=================================================================================================================================================================-=
+
+=-=====================================-=
+
 1.2. Entidades, Atributos e Classificação
 O sistema é composto por 6 entidades principais:
 
@@ -99,7 +101,9 @@ nome_servico — Simples (ex: Troca de Óleo, Alinhamento, Revisão de Freios)
 descricao — Simples
 
 valor_referencia — Simples
-======================================================================================================================================================================
+
+=-=====================================-=
+
 1.3. Relacionamentos e Cardinalidades
 MOTORISTA — possui — CNH (1:1 — Um para Um): Cada motorista possui exatamente uma CNH ativa cadastrada no sistema, e cada CNH pertence exclusivamente a um único motorista.
 
@@ -111,7 +115,8 @@ VEICULO — passa_por — ORDEM_SERVICO (1:N — Um para Muitos): Um veículo po
 
 ORDEM_SERVICO — contem — SERVICO_MANUTENCAO (N:N — Muitos para Muitos): Uma ordem de serviço pode contemplar vários tipos de serviços mecânicos simultaneamente, e um mesmo serviço do catálogo pode ser executado em inúmeras ordens de serviço distintas (contendo atributos de relacionamento como quantidade e valor_cobrado).
 
-======================================================================================================================================================================
+=-=====================================-=
+
 Entidades (Retângulos): MOTORISTA, CNH, VEICULO, VIAGEM, ORDEM_SERVICO, SERVICO_MANUTENCAO.
 
 Atributos Especiais na Entidade MOTORISTA:
